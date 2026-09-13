@@ -1,47 +1,43 @@
-# 🏦 Génération de RIB Bancaire — Spring Boot & React
+# 🏦 Génération de RIB Bancaire — Spring Boot
 
-Application full-stack de génération et gestion de RIB (Relevé d'Identité Bancaire), développée avec **Spring Boot** côté backend et **React** côté frontend.
+API backend de génération et gestion de RIB (Relevé d'Identité Bancaire), développée en **Spring Boot**.
+
+Projet réalisé dans le cadre d'un stage *Application Intern* chez **Attijari Wafabank** (Casablanca, juillet-août 2025), au sein du département IT Development & DevOps, avec un frontend React associé (non inclus dans ce repo).
 
 ## 📌 Fonctionnalités
 
-- Génération automatisée de RIB bancaires
-- [placeholder: gestion des comptes / clients ?]
-- [placeholder: authentification ?]
-- [placeholder: export PDF / impression ?]
+- **Génération de RIB** : création à partir du code devise, du code agence et de la série de compte (`POST /ribs`)
+- **Consultation, mise à jour et suppression** des RIB (`GET /ribs`, `PUT /ribs/{id}`, `DELETE /ribs/{id}`)
+- **Gestion des agences** (`AgenceController`) et **gestion des clients** (`ClientController`)
+- **Import en masse via CSV** : upload d'un fichier CSV (`POST /batch/upload-csv`) puis traitement par un job **Spring Batch** (`POST /batch/import-ribs`)
 
 ## 🛠️ Stack technique
 
-- **Backend** : Java, Spring Boot, Spring Data JPA
-- **Frontend** : React
-- **Base de données** : [placeholder: MySQL / PostgreSQL / H2 ?]
+- **Backend** : Java, Spring Boot, Spring Data JPA, Spring Batch
+- **Base de données** : H2 (fichier local `./data/ribdb`), console H2 activée sur `/h2-console`
 - **Build** : Maven
+- **Frontend** : React (non inclus dans ce repo) — le CORS est configuré pour `http://localhost:3000`
 
 ## 🚀 Lancer le projet en local
 
-### Backend
 ```bash
 ./mvnw spring-boot:run
 ```
 
-### Frontend
-```bash
-cd [dossier frontend]
-npm install
-npm run dev
-```
+L'API démarre sur `http://localhost:8080`.
 
 ## 📂 Structure du projet
 
 ```
-├── src/            # Code source Spring Boot
-├── data/           # [placeholder: à décrire]
-└── pom.xml         # Dépendances Maven
+src/main/java/com/example/ribgen/
+├── controller/   # AgenceController, BatchController, ClientController, RibController
+├── service/
+├── repository/
+├── model/
+├── dto/
+└── config/
 ```
-
-## 📸 Aperçu
-
-[placeholder: ajouter 1-2 captures d'écran de l'application]
 
 ## 👤 Auteur
 
-Mohamed Bouhassoune — [Projet de fin d'études / stage]
+Mohamed Bouhassoune
